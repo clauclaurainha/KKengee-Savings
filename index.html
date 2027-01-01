@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#F0EDE9">
 <title>Kkengee's Savings</title>
-<meta name="app-versao" content="2027010101">
+<meta name="app-versao" content="2027010102">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3215,7 +3215,7 @@ function desenharAppAndroid(){
       <button type="button" class="btn claro" id="btnTrocarSite">Trocar site</button></div>` : `
       <div class="acoes" style="margin-top:0"><button type="button" class="btn" id="btnLigarAvisos">Ativar notificações</button>
       <button type="button" class="btn claro" id="btnTrocarSite">Trocar site</button></div>`;
-  $('dicaApp').innerHTML = ligadas ? 'O aviso pode atrasar alguns minutos para poupar bateria.'
+  $('dicaApp').innerHTML = ligadas ? 'O aviso pode chegar um pouco depois do horário, para poupar bateria.'
     : 'Eu aviso antes da fatura vencer, no dia dos gastos fixos e quando o mês acabar.';
   const guardar = ()=>{ lembrar(CHAVE_AVISOS, JSON.stringify(avisos)); desenharApp(); mandarAgenda(); };
   document.querySelectorAll('#acoesApp [data-av]').forEach(b=> b.onclick = ()=>{ avisos[b.dataset.av] = !avisos[b.dataset.av]; guardar(); });
