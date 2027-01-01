@@ -3,7 +3,7 @@
 # Saídas: saida/sem-assinatura.apk (o que vai ser assinado) e saida/teste.apk (só para o emulador).
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSAO_COD=1; VERSAO_NOME=1.0
+VERSAO_COD=2; VERSAO_NOME=1.1
 SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 BT=$(ls -d "$SDK"/build-tools/* | grep -vi rc | sort -V | tail -1)
 for v in 36 35 34; do [ -f "$SDK/platforms/android-$v/android.jar" ] && JAR="$SDK/platforms/android-$v/android.jar" && break; done
