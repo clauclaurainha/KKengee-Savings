@@ -1,0 +1,52 @@
+Android 14 API 34 | WebView versionName=113.0.5672.136
+OK   instala
+RUIM abre na tela de conexão | <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="android" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable=
+OK   endereço errado avisa
+OK   pede permissão de notificação
+OK   permissão concedida
+OK   página abriu
+OK   ponte com o celular
+OK   pede para criar o PIN
+OK   cria o cofre no site
+OK   salva no site
+OK   dados chegaram ao site
+OK   fonte do tema carregou
+OK   voltar fecha a folha
+OK   voltar vai ao Início
+OK   voltar no Início sai do app
+OK   volta de onde estava
+OK   sair logo depois não perde o gasto
+OK   pergunta sem endereço de site
+OK   resposta Sim
+OK   abre a tela de salvar
+OK   arquivo salvo
+OK   abre a escolha de arquivo
+OK   agenda montada
+OK   alarme marcado
+OK   notificação chega com o app fechado
+OK   toque abre o Plano
+OK   no Plano
+   reinício: Broadcast completed: result=0
+OK   alarme volta depois de reiniciar
+OK   abre sem internet
+OK   com os dados
+OK   avisa que está só no aparelho
+OK   voltou a internet: envia sozinho
+OK   gasto feito sem internet chegou
+OK   versão da página
+OK   usa a página nova do site
+OK   sem pedir PIN de novo
+OK   nenhuma queda
+OK   nenhum erro na página
+OK   só /api/dados foi pedido ao site
+38 de 39 ok
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.kkengee.savings/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.kkengee.savings/.MainActivity
+TotalTime: 1064
+WaitTime: 1068
+Complete
+OK   APK assinado instala e abre

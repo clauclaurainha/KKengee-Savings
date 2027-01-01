@@ -1,0 +1,69 @@
+ferramentas: /usr/local/lib/android/sdk/build-tools/37.0.0 | plataforma: /usr/local/lib/android/sdk/platforms/android-36/android.jar
+Note: src/app/kkengee/savings/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: src/app/kkengee/savings/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+== conteúdo
+package: name='app.kkengee.savings' versionCode='2' versionName='1.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'26'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.VIBRATE'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+application-label:'Kkengee's Savings'
+application-icon-160:'res/mipmap-anydpi-v26/icone.xml'
+application-icon-640:'res/mipmap-anydpi-v26/icone.xml'
+application-icon-65534:'res/mipmap-anydpi-v26/icone.xml'
+application-icon-65535:'res/mipmap-anydpi-v26/icone.xml'
+application: label='Kkengee's Savings' icon='res/mipmap-anydpi-v26/icone.xml'
+launchable-activity: name='app.kkengee.savings.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+other-receivers
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160' '640' '65534' '65535'
+Archive:  ../saida/sem-assinatura.apk
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     3944  1980-01-01 00:00   AndroidManifest.xml
+      456  1980-01-01 00:00   res/drawable/icone_fundo.xml
+      816  1980-01-01 00:00   res/drawable/pata.xml
+    42754  1980-01-01 00:00   res/drawable-nodpi-v4/fig_animado.webp
+    42084  1980-01-01 00:00   res/drawable-nodpi-v4/fig_manha.webp
+    17276  1980-01-01 00:00   res/drawable-nodpi-v4/fig_ok.webp
+    54589  1980-01-01 00:00   res/mipmap-xxxhdpi-v4/icone_frente.png
+      448  1980-01-01 00:00   res/mipmap-anydpi-v26/icone.xml
+     2320  1980-01-01 00:00   resources.arsc
+   859455  1980-01-01 00:00   assets/index.html
+    33764  2027-01-01 18:52   classes.dex
+---------                     -------
+  1057906                     11 files
+== assinatura
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Kkengee's Savings
+V2 Signer: certificate SHA-256 digest: 08c086690a4d46049d6e18b8281c0f66c7fd98eafc837b021c3b822a7fae551b
+V2 Signer: certificate SHA-1 digest: 1e7e7594811ee57cf21b94e7f9742454d2c49b50
+V2 Signer: certificate MD5 digest: 7919a9addf6bf755e8706e3fcaec7ed5
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 3072
+V2 Signer: public key SHA-256 digest: 7100ea07bb341f1d233a54a9070667788fc3101d2b22fab15aa5792219158132
+V2 Signer: public key SHA-1 digest: ef95afeb540a2aedc37b3613690ee8d8ee8fceac
+V2 Signer: public key MD5 digest: 29a7af5860cd8ded9e055364db9d4f78
+  718224 classes.dex (OK - compressed)
+Verification successful

@@ -1,0 +1,52 @@
+Android 16 API 36 | WebView versionName=133.0.6943.137
+OK   instala
+OK   abre na tela de conexão
+OK   endereço errado avisa
+OK   pede permissão de notificação
+OK   permissão concedida
+OK   página abriu
+OK   ponte com o celular
+OK   pede para criar o PIN
+OK   cria o cofre no site
+OK   salva no site
+OK   dados chegaram ao site
+OK   fonte do tema carregou
+OK   voltar fecha a folha
+OK   voltar vai ao Início
+OK   voltar no Início sai do app
+OK   volta de onde estava
+OK   sair logo depois não perde o gasto
+OK   pergunta sem endereço de site
+OK   resposta Sim
+OK   abre a tela de salvar
+OK   arquivo salvo
+OK   abre a escolha de arquivo
+OK   agenda montada
+OK   alarme marcado
+OK   notificação chega com o app fechado
+OK   toque abre o Plano
+OK   no Plano
+   reinício: Broadcast completed: result=0
+OK   alarme volta depois de reiniciar
+OK   abre sem internet
+OK   com os dados
+OK   avisa que está só no aparelho
+OK   voltou a internet: envia sozinho
+OK   gasto feito sem internet chegou
+OK   versão da página
+OK   usa a página nova do site
+OK   sem pedir PIN de novo
+OK   nenhuma queda
+OK   nenhum erro na página
+OK   só /api/dados foi pedido ao site
+39 de 39 ok
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.kkengee.savings/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.kkengee.savings/.MainActivity
+TotalTime: 1077
+WaitTime: 1085
+Complete
+OK   APK assinado instala e abre

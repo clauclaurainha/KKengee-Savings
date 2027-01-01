@@ -1,0 +1,183 @@
+01-01 15:56:25.778   524   590 V BackupManagerService: [UserID:0] restoreAtInstall pkg=app.kkengee.savings token=1 restoreSet=0
+01-01 15:56:25.819   524  1227 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.kkengee.savings/.MainActivity} from uid 2000
+01-01 15:56:25.840   766   828 D StartingSurfaceDrawer: addSplashScreen app.kkengee.savings theme=7f060000 task=13 suggestType=3
+01-01 15:56:25.858  1457  1457 I MediaProvider: Invalidating LocalCallingIdentity cache for package app.kkengee.savings. Reason: package android.intent.action.PACKAGE_ADDED
+01-01 15:56:25.870   524   590 E AppHibernationService: Package app.kkengee.savings is not installed for user 0
+01-01 15:56:25.870   524   590 E AppHibernationService: Package app.kkengee.savings is not installed for any user
+01-01 15:56:25.949   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.kkengee.savings flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+01-01 15:56:25.949   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.kkengee.savings flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+01-01 15:56:25.951  1476  1476 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.kkengee.savings flg=0x4000010 (has extras) }
+01-01 15:56:26.035   754   754 D MediaPlayerList: Name of package changed: app.kkengee.savings
+01-01 15:56:26.041   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.kkengee.savings flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+01-01 15:56:26.045   942   942 D ImsResolver: maybeAddedImsService, packageName: app.kkengee.savings
+01-01 15:56:26.211  6084  6084 I kkengee.saving: Late-enabling -Xcheck:jni
+01-01 15:56:26.241  6084  6084 W kkengee.saving: Unexpected CPU variant for X86 using defaults: x86_64
+01-01 15:56:26.249   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.kkengee.savings flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-01 15:56:26.249   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.kkengee.savings flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+01-01 15:56:26.269   524   570 I ActivityManager: Start proc 6084:app.kkengee.savings/u0a145 for pre-top-activity {app.kkengee.savings/app.kkengee.savings.MainActivity}
+01-01 15:56:26.530  6084  6084 V GraphicsEnvironment: ANGLE Developer option for 'app.kkengee.savings' set to: 'default'
+01-01 15:56:26.530  5123  6129 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.kkengee.savings flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 15:56:26.532  5123  6129 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.kkengee.savings flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 15:56:26.533  5123  6130 I FontLog : Package app.kkengee.savings has no metadata [CONTEXT service_id=132 ]
+01-01 15:56:27.102   524   558 I ActivityTaskManager: Displayed app.kkengee.savings/.MainActivity: +1s262ms
+01-01 15:56:27.163   524  1055 W InputManager-JNI: Input channel object '315f442 Splash Screen app.kkengee.savings (client)' was disposed without first being removed with the input manager!
+01-01 15:56:32.455  6178  6178 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 15:56:32.468  6178  6178 I AndroidRuntime: Using default boot image
+01-01 15:56:32.468  6178  6178 I AndroidRuntime: Leaving lock profiling enabled
+01-01 15:56:32.614  6178  6178 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 15:56:33.692  6178  6178 D AndroidRuntime: Shutting down VM
+01-01 15:56:34.574  6201  6201 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 15:56:34.576  6201  6201 I AndroidRuntime: Using default boot image
+01-01 15:56:34.576  6201  6201 I AndroidRuntime: Leaving lock profiling enabled
+01-01 15:56:34.644  6201  6201 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 15:56:35.660  6201  6201 D AndroidRuntime: Shutting down VM
+01-01 15:56:36.542  6219  6219 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 15:56:36.544  6219  6219 I AndroidRuntime: Using default boot image
+01-01 15:56:36.544  6219  6219 I AndroidRuntime: Leaving lock profiling enabled
+01-01 15:56:36.608  6219  6219 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 15:56:37.623  6219  6219 D AndroidRuntime: Shutting down VM
+01-01 15:56:38.507   524  1055 D ContentCapturePerUserService: Notified activity assist data for activity: Token{f7fb3c0 ActivityRecord{d6722a6 u0 app.kkengee.savings/.MainActivity t13}} without a session Id
+01-01 15:56:38.553  1357  1357 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=URI imeActionName=GO dump=[inputType=0x11 imeOptions=0x2 privateImeOptions=null actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=seu-site.vercel.app label=null packageName=app.kkengee.savings autofillId=1073741824 fieldId=-1 fieldName=null extras=null hintLocales=null contentMimeTypes=null ], IncognitoMode = false, DeviceLocked = false
+01-01 15:56:46.845  6358  6358 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 15:56:46.848  6358  6358 I AndroidRuntime: Using default boot image
+01-01 15:56:46.848  6358  6358 I AndroidRuntime: Leaving lock profiling enabled
+01-01 15:56:46.914  6358  6358 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 15:56:47.932  6358  6358 D AndroidRuntime: Shutting down VM
+01-01 15:56:53.690  6084  6084 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+01-01 15:56:53.691  6084  6084 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+01-01 15:56:53.691  6084  6084 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+01-01 15:56:53.691  6084  6084 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 15:56:53.692  6084  6084 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 15:56:53.703  6084  6633 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.kkengee.savings/app_webview/variations_seed_new"
+01-01 15:56:53.703  6084  6633 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.kkengee.savings/app_webview/variations_seed"
+01-01 15:56:53.734   524   570 I ActivityManager: Start proc 6637:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.kkengee.savings/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 15:56:53.790   524  2298 D ConnectivityService: requestNetwork for uid/pid:10145/6084 activeRequest: null callbackRequest: 135 [NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]] callback flags: 0 priority: 2147483647
+01-01 15:56:53.792   524   696 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:56:53.792   524   696 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:56:53.792   524   696 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:56:53.848  6084  6657 W kkengee.saving: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+01-01 15:56:59.944   524  1861 D ContentCapturePerUserService: Notified activity assist data for activity: Token{f7fb3c0 ActivityRecord{d6722a6 u0 app.kkengee.savings/.MainActivity t13}} without a session Id
+01-01 15:57:06.459   524   553 D ContentCapturePerUserService: Notified activity assist data for activity: Token{f7fb3c0 ActivityRecord{d6722a6 u0 app.kkengee.savings/.MainActivity t13}} without a session Id
+01-01 15:57:09.918   524   553 I ActivityTaskManager: moveTaskToBack: Task{81f3310 #13 type=standard A=10145:app.kkengee.savings U=0 visible=true mode=fullscreen translucent=false sz=1}
+01-01 15:57:11.999   524  2887 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.kkengee.savings/.MainActivity} from uid 2000
+01-01 15:57:19.302   524  2088 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.kkengee.savings/.MainActivity} from uid 2000
+01-01 15:57:25.331  6781  6781 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 15:57:25.333  6781  6781 I AndroidRuntime: Using default boot image
+01-01 15:57:25.333  6781  6781 I AndroidRuntime: Leaving lock profiling enabled
+01-01 15:57:25.400  6781  6781 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 15:57:26.419  6781  6781 D AndroidRuntime: Shutting down VM
+01-01 15:57:27.302  6800  6800 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 15:57:27.305  6800  6800 I AndroidRuntime: Using default boot image
+01-01 15:57:27.305  6800  6800 I AndroidRuntime: Leaving lock profiling enabled
+01-01 15:57:27.368  6800  6800 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 15:57:28.389  6800  6800 D AndroidRuntime: Shutting down VM
+01-01 15:57:29.265  6819  6819 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 15:57:29.267  6819  6819 I AndroidRuntime: Using default boot image
+01-01 15:57:29.267  6819  6819 I AndroidRuntime: Leaving lock profiling enabled
+01-01 15:57:29.329  6819  6819 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 15:57:30.348  6819  6819 D AndroidRuntime: Shutting down VM
+01-01 15:57:31.306   524  2088 W InputManager-JNI: Input channel object '2020d7 app.kkengee.savings/app.kkengee.savings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 15:57:36.516  7012  7012 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 15:57:36.521  7012  7012 I AndroidRuntime: Using default boot image
+01-01 15:57:36.521  7012  7012 I AndroidRuntime: Leaving lock profiling enabled
+01-01 15:57:36.592  7012  7012 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 15:57:37.613  7012  7012 D AndroidRuntime: Shutting down VM
+01-01 15:57:38.894  1457  1495 D MediaProvider: Identical paths /storage/emulated/0/Download/kkengees-savings-2027-01-01.json; not moving
+01-01 15:57:39.291  1457  3111 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///storage/emulated/0/Download/kkengees-savings-2027-01-01.json flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 15:57:39.293  1457  3111 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///storage/emulated/0/Download/kkengees-savings-2027-01-01.json flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+01-01 15:57:42.539   524  2887 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.kkengee.savings/.MainActivity} from uid 2000
+01-01 15:57:42.666   524  2088 W NotificationService: Toast already killed. pkg=app.kkengee.savings token=android.os.BinderProxy@bb711b1
+01-01 15:57:50.876   524  2088 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.kkengee.savings/.MainActivity} from uid 2000
+01-01 15:58:01.357   766   766 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.kkengee.savings|3769|null|10145
+01-01 15:58:01.357   766   766 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.kkengee.savings|3769|null|10145
+01-01 15:58:01.358   766   882 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.kkengee.savings
+01-01 15:58:03.764  7156  7156 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 15:58:03.766  7156  7156 I AndroidRuntime: Using default boot image
+01-01 15:58:03.766  7156  7156 I AndroidRuntime: Leaving lock profiling enabled
+01-01 15:58:03.831  7156  7156 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 15:58:04.903  7156  7156 D AndroidRuntime: Shutting down VM
+01-01 15:58:05.787   524  1902 I ActivityTaskManager: START u0 {act=abrir:x1 flg=0x30000000 cmp=app.kkengee.savings/.MainActivity (has extras)} from uid 10145
+01-01 15:58:05.852   766   882 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/app.kkengee.savings
+01-01 15:58:20.502   524  1861 I ActivityManager: Force stopping app.kkengee.savings appid=10145 user=0: from pid 7257
+01-01 15:58:20.504   524  1861 I ActivityManager: Killing 6084:app.kkengee.savings/u0a145 (adj 0): stop app.kkengee.savings due to from pid 7257
+01-01 15:58:20.504   524  1861 I ActivityManager: Killing 6637:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a145i0 (adj 0): isolated not needed
+01-01 15:58:20.509   524  1861 W ActivityTaskManager: Force removing ActivityRecord{d6722a6 u0 app.kkengee.savings/.MainActivity t13 f}}: app died, no saved state
+01-01 15:58:20.515   524  1861 W InputManager-JNI: Input channel object '200e496 app.kkengee.savings/app.kkengee.savings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 15:58:20.567   524   703 D ConnectivityService: releasing NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ] (release request)
+01-01 15:58:20.570   524   858 V ActivityManager: Got obituary of 6084:app.kkengee.savings
+01-01 15:58:20.586   524   612 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.kkengee.savings/.MainActivity} from uid 0
+01-01 15:58:20.592   766   828 D StartingSurfaceDrawer: addSplashScreen app.kkengee.savings theme=7f060000 task=14 suggestType=1
+01-01 15:58:20.627   524   570 I ActivityManager: Start proc 7267:app.kkengee.savings/u0a145 for pre-top-activity {app.kkengee.savings/app.kkengee.savings.MainActivity}
+01-01 15:58:20.636  7267  7267 I kkengee.saving: Late-enabling -Xcheck:jni
+01-01 15:58:20.659  7267  7267 W kkengee.saving: Unexpected CPU variant for X86 using defaults: x86_64
+01-01 15:58:20.710  7267  7267 V GraphicsEnvironment: ANGLE Developer option for 'app.kkengee.savings' set to: 'default'
+01-01 15:58:20.911  7267  7267 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+01-01 15:58:20.911  7267  7267 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+01-01 15:58:20.911  7267  7267 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+01-01 15:58:20.911  7267  7267 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 15:58:20.911  7267  7267 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 15:58:20.945   524   570 I ActivityManager: Start proc 7293:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.kkengee.savings/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 15:58:20.965  7267  7307 W chromium: [WARNING:dns_config_service_android.cc(153)] Failed to read DnsConfig.
+01-01 15:58:20.979   524  1861 D ConnectivityService: requestNetwork for uid/pid:10145/7267 activeRequest: null callbackRequest: 138 [NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]] callback flags: 0 priority: 2147483647
+01-01 15:58:20.980   524   696 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:58:20.980   524   696 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:58:20.980   524   696 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:58:20.993  7267  7314 W kkengee.saving: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+01-01 15:58:21.238   524   558 I ActivityTaskManager: Displayed app.kkengee.savings/.MainActivity: +650ms
+01-01 15:58:21.296   524  1861 W InputManager-JNI: Input channel object '3a92643 Splash Screen app.kkengee.savings (client)' was disposed without first being removed with the input manager!
+01-01 15:58:37.955   524  1064 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.kkengee.savings/.MainActivity} from uid 0
+01-01 15:58:43.232   524   744 I ActivityManager: Force stopping app.kkengee.savings appid=10145 user=0: from pid 7419
+01-01 15:58:43.233   524   744 I ActivityManager: Killing 7267:app.kkengee.savings/u0a145 (adj 0): stop app.kkengee.savings due to from pid 7419
+01-01 15:58:43.234   524   744 I ActivityManager: Killing 7293:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a145i1 (adj 0): isolated not needed
+01-01 15:58:43.234   524   744 W ActivityTaskManager: Force removing ActivityRecord{ec5a754 u0 app.kkengee.savings/.MainActivity t14 f}}: app died, no saved state
+01-01 15:58:43.236   524   744 W InputManager-JNI: Input channel object '40f464f app.kkengee.savings/app.kkengee.savings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 15:58:43.286   524   554 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.kkengee.savings/.MainActivity} from uid 0
+01-01 15:58:43.291   524   703 D ConnectivityService: releasing NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ] (release request)
+01-01 15:58:43.304   766   828 D StartingSurfaceDrawer: addSplashScreen app.kkengee.savings theme=7f060000 task=15 suggestType=1
+01-01 15:58:43.305   524  2218 V ActivityManager: Got obituary of 7267:app.kkengee.savings
+01-01 15:58:43.314   524   570 I ActivityManager: Start proc 7429:app.kkengee.savings/u0a145 for pre-top-activity {app.kkengee.savings/app.kkengee.savings.MainActivity}
+01-01 15:58:43.325  7429  7429 I kkengee.saving: Late-enabling -Xcheck:jni
+01-01 15:58:43.345  7429  7429 W kkengee.saving: Unexpected CPU variant for X86 using defaults: x86_64
+01-01 15:58:43.373  7429  7429 V GraphicsEnvironment: ANGLE Developer option for 'app.kkengee.savings' set to: 'default'
+01-01 15:58:43.479  7429  7429 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+01-01 15:58:43.479  7429  7429 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+01-01 15:58:43.479  7429  7429 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+01-01 15:58:43.479  7429  7429 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 15:58:43.479  7429  7429 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 15:58:43.488  7429  7452 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.kkengee.savings/app_webview/variations_seed_new"
+01-01 15:58:43.505   524   570 I ActivityManager: Start proc 7456:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {app.kkengee.savings/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 15:58:43.537   524  1861 D ConnectivityService: requestNetwork for uid/pid:10145/7429 activeRequest: null callbackRequest: 141 [NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]] callback flags: 0 priority: 2147483647
+01-01 15:58:43.538   524   696 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:58:43.538   524   696 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:58:43.538   524   696 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:58:43.546  7429  7475 W kkengee.saving: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+01-01 15:58:43.856   524   558 I ActivityTaskManager: Displayed app.kkengee.savings/.MainActivity: +569ms
+01-01 15:58:43.871   524  1861 W InputManager-JNI: Input channel object 'c50122d Splash Screen app.kkengee.savings (client)' was disposed without first being removed with the input manager!
+01-01 15:58:51.882   524  1055 I ActivityManager: Force stopping app.kkengee.savings appid=10145 user=0: from pid 7557
+01-01 15:58:51.883   524  1055 I ActivityManager: Killing 7429:app.kkengee.savings/u0a145 (adj 0): stop app.kkengee.savings due to from pid 7557
+01-01 15:58:51.884   524  1055 I ActivityManager: Killing 7456:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a145i2 (adj 0): isolated not needed
+01-01 15:58:51.890   524  1055 W ActivityTaskManager: Force removing ActivityRecord{9255fd6 u0 app.kkengee.savings/.MainActivity t15 f}}: app died, no saved state
+01-01 15:58:51.892   524  1055 W InputManager-JNI: Input channel object '75cf25d app.kkengee.savings/app.kkengee.savings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 15:58:51.921   524   744 V ActivityManager: Got obituary of 7429:app.kkengee.savings
+01-01 15:58:51.931   524   703 D ConnectivityService: releasing NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ] (release request)
+01-01 15:58:51.969   524   554 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.kkengee.savings/.MainActivity} from uid 0
+01-01 15:58:51.982   524   570 I ActivityManager: Start proc 7566:app.kkengee.savings/u0a145 for pre-top-activity {app.kkengee.savings/app.kkengee.savings.MainActivity}
+01-01 15:58:51.993   766   828 D StartingSurfaceDrawer: addSplashScreen app.kkengee.savings theme=7f060000 task=16 suggestType=1
+01-01 15:58:52.009  7566  7566 I kkengee.saving: Late-enabling -Xcheck:jni
+01-01 15:58:52.042  7566  7566 W kkengee.saving: Unexpected CPU variant for X86 using defaults: x86_64
+01-01 15:58:52.089  7566  7566 V GraphicsEnvironment: ANGLE Developer option for 'app.kkengee.savings' set to: 'default'
+01-01 15:58:52.212  7566  7566 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+01-01 15:58:52.212  7566  7566 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+01-01 15:58:52.212  7566  7566 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+01-01 15:58:52.212  7566  7566 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 15:58:52.212  7566  7566 W kkengee.saving: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 15:58:52.220  7566  7592 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.kkengee.savings/app_webview/variations_seed_new"
+01-01 15:58:52.229   524   570 I ActivityManager: Start proc 7595:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {app.kkengee.savings/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 15:58:52.258   524  1064 D ConnectivityService: requestNetwork for uid/pid:10145/7566 activeRequest: null callbackRequest: 145 [NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]] callback flags: 0 priority: 2147483647
+01-01 15:58:52.259   524   696 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:58:52.259   524   696 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:58:52.259   524   696 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: app.kkengee.savings] ]
+01-01 15:58:52.271  7566  7615 W kkengee.saving: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+01-01 15:58:52.567   524   558 I ActivityTaskManager: Displayed app.kkengee.savings/.MainActivity: +596ms
+01-01 15:58:52.598   524   554 W InputManager-JNI: Input channel object '21c8fdb Splash Screen app.kkengee.savings (client)' was disposed without first being removed with the input manager!
+01-01 15:58:55.928   524   843 D ContentCapturePerUserService: Notified activity assist data for activity: Token{b43cf60 ActivityRecord{82be4de u0 app.kkengee.savings/.MainActivity t16}} without a session Id

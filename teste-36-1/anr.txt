@@ -1,0 +1,1 @@
+processadores: 4, carga: 1.71 1.37 0.74
