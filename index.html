@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#F0EDE9">
 <title>Kkengee's Savings</title>
-<meta name="app-versao" content="2027010102">
+<meta name="app-versao" content="2027010103">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -449,6 +449,19 @@ input.ruim{border-color:var(--rosa)}
 .chips.quebra{flex-wrap:wrap;overflow:visible;margin:8px 0 0}
 .chips.falta{outline:2px solid var(--rosa);outline-offset:5px;border-radius:12px}
 .chips.quebra .chip{padding:9px 14px}
+.bolinha{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;flex:none;vertical-align:0}
+.chip.on .bolinha{background:currentColor!important;opacity:.55}
+.cores{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+.cores button{aspect-ratio:1;min-width:0;border:0;border-radius:12px;padding:0;font-size:14px;font-weight:800;transition:.15s}
+.cores button.usada{opacity:.38;transform:scale(.82)}
+.cores button.on{box-shadow:0 0 0 2.5px var(--branco),0 0 0 5px var(--tinta)}
+.conta-card .bolinha{display:inline-block;margin:0 6px 0 0}
+.cores .outra{grid-column:1/-1;aspect-ratio:auto;height:42px;background:var(--campo);color:var(--tinta2);font-size:12.5px}
+#cxTom{margin-top:14px;display:grid;gap:12px}
+input[type=range]{-webkit-appearance:none;appearance:none;padding:0;height:26px;border:0;border-radius:999px;margin-top:6px;background:linear-gradient(90deg,hsl(var(--h,0) 45% 22%),hsl(var(--h,0) 45% 52%),hsl(var(--h,0) 45% 82%))}
+input[type=range].tom{background:linear-gradient(90deg,hsl(0 45% 52%),hsl(60 45% 52%),hsl(120 45% 52%),hsl(180 45% 52%),hsl(240 45% 52%),hsl(300 45% 52%),hsl(359 45% 52%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--branco);border:3px solid var(--tinta);box-shadow:var(--sombra)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--branco);border:3px solid var(--tinta)}
 #cxParcelas{margin-top:12px}
 .cartao.alerta{background:var(--ambar-fraco);padding-top:6px;padding-bottom:6px}
 .lembrete{display:flex;align-items:center;gap:12px;padding:10px 0}
@@ -908,6 +921,83 @@ const diasAte = iso => Math.round((new Date(iso+'T12:00:00') - new Date(hoje()+'
 /* toda mudança leva a hora: na junção entre aparelhos, a mais nova vence */
 const marca = o => { o.t = Date.now(); return o; };
 
+/* ---------- ordem alfabética ---------- */
+const emOrdem = l => [...l].sort((a,b)=> (a.nome||'').localeCompare(b.nome||'', 'pt-BR', {sensitivity:'base', numeric:true}));
+const categoriasEmOrdem = () => emOrdem(estado.categorias);
+const contasEmOrdem = () => emOrdem(estado.contas);
+
+/* ---------- cores: uma para cada cartão, conta e categoria ---------- */
+const CORES = ['#661F3B','#7D3756','#9E466E','#B0708F','#B35A52','#C9707C','#F7B7BD','#89340B','#EB9982','#553503','#945820','#F5C07C','#A97500','#C9973F','#B9B291','#6F6D13','#778B27','#0E4A13','#445C0D','#85A64B','#B9D78B','#4F8A6B','#6E9173','#17604F','#30ADA9','#5FC7AC','#ADD5C8','#1C4446','#4E8E92','#265878','#5B7D94','#8FCBE0','#033E72','#2A6BAE','#4383C8','#5B9CE3','#829CB3','#9DB4CE','#2B2724','#55504B','#7A736E','#8E867F'];
+const COR_PADRAO = '#7A736E';
+const ehCor = c => /^#[0-9a-f]{6}$/i.test(c||'');
+const canais = h => [1,3,5].map(i=>{ const v = parseInt(h.slice(i,i+2),16)/255; return v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4; });
+/* letra branca ou escura, a que der para ler sobre a cor */
+const sobre = h => { const [r,g,b] = canais(h); return 1.05/(.2126*r+.7152*g+.0722*b+.05) >= 3 ? '#FFFFFF' : '#1E1B1A'; };
+const pinta = h => { const c = ehCor(h) ? h : COR_PADRAO; return `background:${c};color:${sobre(c)}`; };
+/* distância entre duas cores como o olho percebe (espaço Oklab) */
+function oklab(h){
+  const [r,g,b] = canais(h);
+  const l = Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b), m = Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b), s = Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+  return [.2104542553*l+.793617785*m-.0040720468*s, 1.9779984951*l-2.428592205*m+.4505937099*s, .0259040371*l+.7827717662*m-.808675766*s];
+}
+const distancia = (a,b) => { const x = oklab(a), y = oklab(b); return Math.hypot(x[0]-y[0], x[1]-y[1], x[2]-y[2]); };
+const donos = menos => [...estado.categorias, ...estado.contas].filter(x=>x.id !== menos && ehCor(x.cor));
+/* a cor livre mais diferente das que já estão em uso, de preferência num tom médio */
+function corLivre(usadas){
+  const em = new Set(usadas.map(c=>c.toUpperCase())), livres = CORES.filter(c=>!em.has(c));
+  const medias = livres.filter(c=>{ const L = oklab(c)[0]; return L > .45 && L < .74; }), l = medias.length ? medias : livres;
+  if(!l.length) return COR_PADRAO;
+  const perto = c => Math.min(9, ...usadas.map(u=>distancia(c,u)));
+  return l.reduce((a,b)=> perto(b) > perto(a) + 1e-9 ? b : a);
+}
+/* quem está sem cor ou com cor repetida ganha uma livre. A conta é sempre a mesma, então dois aparelhos chegam ao mesmo resultado */
+function arrumarCores(){
+  const porId = l => [...l].sort((a,b)=> a.id < b.id ? -1 : 1), usadas = [], faltam = [];
+  for(const x of [...porId(estado.categorias), ...porId(estado.contas)]){
+    const c = ehCor(x.cor) ? x.cor.toUpperCase() : null;
+    if(c && !usadas.includes(c)) usadas.push(c); else faltam.push(x);
+  }
+  faltam.forEach(x=>{ x.cor = corLivre(usadas); usadas.push(x.cor.toUpperCase()); });
+  return faltam.length;
+}
+
+/* ---------- escolher a cor na ficha ---------- */
+const paraHex = (h,s,l) => { const a = s*Math.min(l,1-l), f = n => { const k = (n+h/30)%12; return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0'); }; return ('#'+f(0)+f(8)+f(4)).toUpperCase(); };
+function paraHsl(x){
+  const [r,g,b] = [1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255), M = Math.max(r,g,b), m = Math.min(r,g,b), d = M-m, l = (M+m)/2;
+  const h = !d ? 0 : M === r ? ((g-b)/d+6)%6 : M === g ? (b-r)/d+2 : (r-g)/d+4;
+  return [Math.round(h*60)%360, d ? d/(1-Math.abs(2*l-1)) : 0, l];
+}
+const seletorCor = () => `<span class="txt" style="margin-top:14px;display:block">Cor</span>
+  <div class="cores" id="cores"></div>
+  <div id="cxTom" style="display:none">
+    <label><span class="txt">Tom</span><input type="range" id="corTom" min="0" max="359" class="tom"></label>
+    <label><span class="txt">Mais escura ou mais clara</span><input type="range" id="corLuz" min="22" max="82"></label>
+  </div>
+  <p class="dica" id="dicaCor" style="margin-top:8px"></p>`;
+/* devolve uma função que diz a cor escolhida */
+function ligarCor(atual, dono){
+  const outros = donos(dono), emUso = new Map(outros.map(x=>[x.cor.toUpperCase(), x]));
+  let cor = (ehCor(atual) ? atual : corLivre(outros.map(x=>x.cor))).toUpperCase(), livre = !CORES.includes(cor);
+  const desenhar = ()=>{
+    $('cores').innerHTML = CORES.map(c=>{ const d = emUso.get(c), on = !livre && c === cor;
+        return `<button type="button" data-cor="${c}" class="${on?'on':''} ${d?'usada':''}" style="${pinta(c)}" aria-label="${d ? 'Cor de '+esc(d.nome) : 'Cor livre'}" aria-pressed="${on}">${on ? '✓' : d ? inicial(d.nome) : ''}</button>`; }).join('') +
+      `<button type="button" id="corOutra" class="outra ${livre?'on':''}" style="${livre ? pinta(cor) : ''}" aria-pressed="${livre}">${livre ? '✓ Cor criada por você' : 'Criar outra cor'}</button>`;
+    $('cxTom').style.display = livre ? '' : 'none';
+    const igual = outros.find(x=>x.cor.toUpperCase() === cor), perto = igual || outros.find(x=>distancia(x.cor, cor) < .035);
+    $('dicaCor').innerHTML = perto ? `${igual ? 'Essa já é a cor de' : 'Parecida com a cor de'} <b>${esc(perto.nome)}</b>.` : 'As cores com letra já têm dono.';
+    $('cores').querySelectorAll('[data-cor]').forEach(b=> b.onclick = ()=>{
+      const d = emUso.get(b.dataset.cor); if(d) return recado(`Essa já é a cor de ${d.nome}`);
+      cor = b.dataset.cor; livre = false; desenhar(); });
+    $('corOutra').onclick = ()=>{ const [h,,l] = paraHsl(cor); livre = true; $('corTom').value = h; $('corLuz').value = Math.round(l*100); mudar(); };
+  };
+  const mudar = ()=>{ cor = paraHex(+$('corTom').value, .45, +$('corLuz').value/100); $('corLuz').style.setProperty('--h', $('corTom').value); desenhar(); };
+  $('corTom').oninput = $('corLuz').oninput = mudar;
+  if(livre){ const [h,,l] = paraHsl(cor); $('corTom').value = h; $('corLuz').value = Math.round(l*100); $('corLuz').style.setProperty('--h', h); }
+  desenhar();
+  return { cor:()=>cor, repetida:()=> outros.find(x=>x.cor.toUpperCase() === cor) };
+}
+
 const conta = i => estado.contas.find(c=>c.id===i);
 const categoria = i => estado.categorias.find(c=>c.id===i);
 const acharSonho = s => estado.sonhos.find(x=>x.id===s);
@@ -935,6 +1025,7 @@ function semear(){
              ['Saúde','#4E8E92'],['Educação','#7A736E'],['Lazer','#B0708F'],['Compras','#C9707C'],
              ['Assinaturas','#6E9173'],['Outros','#8E867F']];
   estado.categorias = c.map(x=>({id:id(), nome:x[0], cor:x[1]}));
+  arrumarCores();
 }
 
 /* ---------- cache local ---------- */
@@ -1123,7 +1214,7 @@ $('btnSinc').addEventListener('click', ()=>{
 /* ---------- partida ---------- */
 /* lança os gastos fixos do mês, desenha e envia o que estiver pendente */
 function aposCarregar(){
-  const novos = gerarFixos();
+  const novos = gerarFixos() + arrumarCores();
   desenharTudo();
   if(novos || sujo) agendarSalvar();
 }
@@ -1232,7 +1323,7 @@ const totalMes = (a,m,comPrevistos=true) => gastosDoMes(a,m,comPrevistos).reduce
 const aindaVem = x => x.previsto || (!!x.g.fixo && x.g.data > hoje());
 function valorNoAno(g,ano){ let s=0; for(let m=1;m<=12;m++){ const p=parcelaNoMes(g,ano,m); if(p) s+=p.valor; } return s; }
 const totalAno = a => estado.gastos.reduce((s,g)=>s+valorNoAno(g,a),0);
-const contasPatrimonio = () => estado.contas.filter(c=>PATRIMONIO.includes(c.tipo));
+const contasPatrimonio = () => contasEmOrdem().filter(c=>PATRIMONIO.includes(c.tipo));
 const fechamentoDe = (a,m) => estado.fechamentos.find(f=>f.ano===a&&f.mes===m);
 const saldoEm = (f, cid) => f && f.saldos && typeof f.saldos[cid] === 'number' ? f.saldos[cid] : null;
 function saldoTotal(f){
@@ -1287,7 +1378,7 @@ function patrimonioHoje(){
 /* ---------- faturas do cartão ----------
    k = mês de vencimento. Compra no dia do fechamento já cai na fatura seguinte.
    Sem os dias cadastrados, a compra de um mês é considerada a pagar no mês seguinte. */
-const cartoes = () => estado.contas.filter(c=>c.tipo==='cartao');
+const cartoes = () => contasEmOrdem().filter(c=>c.tipo==='cartao');
 const temDias = c => c.fecha >= 1 && c.vence >= 1;
 function faturaDaCompra(c, data){
   const a = anoDe(data), m = mesDe(data); let k = nMes(a,m);
@@ -1884,7 +1975,7 @@ function folhaEditarSonho(sid){
       <label style="margin-top:14px;display:block"><span class="txt">Quanto custa</span>${campoValor('soAlvo', s ? s.alvo : null, {grande:true})}</label>
       ${s ? '' : `<label style="margin-top:12px;display:block"><span class="txt">Já tenho guardado pra isso</span>${campoValor('soJa', null)}</label>`}
       ${onde.length ? `<span class="txt" style="margin-top:14px;display:block">Em qual conta o dinheiro fica</span>
-        <div class="chips quebra" id="chipsOnde">${[{id:'',nome:'Não sei ainda'},...onde].map(c=>`<button type="button" class="chip ${c.id===cid?'on':''}" data-o="${c.id}">${esc(c.nome)}</button>`).join('')}</div>` : ''}
+        <div class="chips quebra" id="chipsOnde">${[{id:'',nome:'Não sei ainda'},...onde].map(c=>`<button type="button" class="chip ${c.id===cid?'on':''}" data-o="${c.id}">${c.id?bolinha(c):''}${esc(c.nome)}</button>`).join('')}</div>` : ''}
       <div class="acoes"><button type="submit" class="btn">${s ? 'Salvar' : 'Criar sonho'}</button></div>
     </form>`);
   document.querySelectorAll('#formSonho [data-s]').forEach(b=> b.onclick = ()=>{ $('soNome').value = b.dataset.s; });
@@ -1941,7 +2032,7 @@ function desenharPainel(){
     ? contas.map(c=>{
         const s = saldoHoje(c.id);
         return `<button class="conta-card" data-c="${c.id}">
-          <b>${esc(c.nome)}</b><span>${s ? fmt(s.valor) : '—'}</span><i>${s ? 'em '+diaMes(s.em) : 'informar'}</i></button>`;
+          <b>${bolinha(c)}${esc(c.nome)}</b><span>${s ? fmt(s.valor) : '—'}</span><i>${s ? 'em '+diaMes(s.em) : 'informar'}</i></button>`;
       }).join('')
     : `<button class="conta-card conta-hoje-vazia" id="semConta"><b>Nenhuma conta</b><span style="font-size:13px">Cadastrar agora</span></button>`;
   $('contasTira').querySelectorAll('[data-c]').forEach(b=> b.onclick = ()=> folhaSaldo(b.dataset.c));
@@ -2037,7 +2128,7 @@ function desenharFaturas(){
   if(!l.length){ el.innerHTML = ''; return; }
   el.innerHTML = `<div class="cab"><div><h2>Faturas</h2><p class="sub">A próxima de cada cartão</p></div></div>` +
     l.map(({c,k})=>`<button class="linha-item" data-c="${c.id}">
-      <span class="av" style="background:#7A736E">${inicial(c.nome)}</span>
+      <span class="av" style="${pinta(c.cor)}">${inicial(c.nome)}</span>
       <span class="info"><span class="t1">${esc(c.nome)}</span><span class="t2">${textoFatura(c,k)}</span>
         ${temDias(c) ? '' : '<span class="t2 pede">toque para informar fechamento e vencimento</span>'}</span>
       <span class="vl">${fmt(totalFatura(c,k))}</span></button>`).join('');
@@ -2078,7 +2169,7 @@ function ligarLinhas(el){
 function linhaGasto(g, valor, n, previsto){
   const k = categoria(g.categoriaId), c = conta(g.contaId);
   return `<button class="linha-item" ${previsto ? `data-fx="${g.fixo}"` : `data-g="${g.id}"`}>
-    <span class="av" style="background:${k?k.cor:'#8E867F'}">${inicial(k?k.nome:'?')}</span>
+    <span class="av" style="${pinta(k&&k.cor)}">${inicial(k?k.nome:'?')}</span>
     <span class="info">
       <span class="t1">${esc(g.descricao) || (k?esc(k.nome):'Gasto')}</span>
       <span class="t2">${diaMes(g.data)} · ${c?esc(c.nome):'—'}${
@@ -2103,10 +2194,10 @@ function desenharGastos(){
   const cs = $('chipsFiltro');
   cs.innerHTML =
     `<button class="chip ${filtro.categoria?'':'on'}" data-k="">Todas</button>` +
-    estado.categorias.map(c=>`<button class="chip ${filtro.categoria===c.id?'on':''}" data-k="${c.id}"
-      style="${filtro.categoria===c.id?`background:${c.cor}`:''}">${esc(c.nome)}</button>`).join('') +
+    categoriasEmOrdem().map(c=>`<button class="chip ${filtro.categoria===c.id?'on':''}" data-k="${c.id}"
+      style="${filtro.categoria===c.id?pinta(c.cor):''}">${bolinha(c)}${esc(c.nome)}</button>`).join('') +
     `<span style="width:1px;flex:none;background:var(--linha);margin:0 4px"></span>` +
-    estado.contas.map(c=>`<button class="chip ${filtro.conta===c.id?'on':''}" data-c="${c.id}">${esc(c.nome)}</button>`).join('');
+    contasEmOrdem().map(c=>`<button class="chip ${filtro.conta===c.id?'on':''}" data-c="${c.id}" style="${filtro.conta===c.id?pinta(c.cor):''}">${bolinha(c)}${esc(c.nome)}</button>`).join('');
   cs.querySelectorAll('[data-k]').forEach(b=> b.onclick = ()=>{ filtro.categoria = b.dataset.k; desenharGastos(); });
   cs.querySelectorAll('[data-c]').forEach(b=> b.onclick = ()=>{
     filtro.conta = filtro.conta === b.dataset.c ? '' : b.dataset.c; desenharGastos(); });
@@ -2144,29 +2235,25 @@ function desenharGastos(){
   /* como você pagou, com os mesmos filtros da lista */
   const porConta = {};
   l.forEach(x=> porConta[x.g.contaId] = (porConta[x.g.contaId]||0) + x.v);
-  const cores = ['#2B2724','#4F8A6B','#B35A52','#5B7D94','#C9973F','#4E8E92','#B0708F','#7A736E'];
-  const pago = Object.entries(porConta).map(([k,v],i)=>({nome:(conta(k)||{}).nome||'—', valor:v, cor:cores[i%cores.length]})).sort((a,b)=>b.valor-a.valor);
+  const pago = Object.entries(porConta).map(([k,v])=>({nome:(conta(k)||{}).nome||'—', valor:v, cor:(conta(k)||{}).cor||COR_PADRAO})).sort((a,b)=>b.valor-a.valor);
   $('cartaoContas').style.display = pago.length > 1 ? '' : 'none';
   if(pago.length > 1) barras($('grContas'), pago);
 }
 $('btnOrdem').onclick = ()=>{ filtro.ordem = filtro.ordem === 'valor' ? 'data' : 'valor'; desenharGastos(); };
 
 /* ---------- folha: gasto ---------- */
-const chipsCategoria = (sel, i='chipsCat') => `<div class="chips quebra" id="${i}">${estado.categorias.map(c=>
-  `<button type="button" class="chip ${c.id===sel?'on':''}" data-k="${c.id}" style="${c.id===sel?`background:${c.cor}`:''}">${esc(c.nome)}</button>`).join('')}</div>`;
-const chipsConta = (sel, i='chipsCon') => `<div class="chips quebra" id="${i}">${estado.contas.map(c=>
-  `<button type="button" class="chip ${c.id===sel?'on':''}" data-c="${c.id}">${esc(c.nome)}</button>`).join('')}</div>`;
+const bolinha = c => `<i class="bolinha" style="background:${ehCor(c.cor)?c.cor:COR_PADRAO}"></i>`;
+const chipsDe = (lista, sel, i, campo) => `<div class="chips quebra" id="${i}">${lista.map(c=>
+  `<button type="button" class="chip ${c.id===sel?'on':''}" data-${campo}="${c.id}" style="${c.id===sel?pinta(c.cor):''}">${bolinha(c)}${esc(c.nome)}</button>`).join('')}</div>`;
+const chipsCategoria = (sel, i='chipsCat') => chipsDe(categoriasEmOrdem(), sel, i, 'k');
+const chipsConta = (sel, i='chipsCon') => chipsDe(contasEmOrdem(), sel, i, 'c');
 function ligarChips(aoMudar){
-  document.querySelectorAll('#chipsCat .chip').forEach(b=> b.onclick = ()=>{
-    document.querySelectorAll('#chipsCat .chip').forEach(y=>{
-      const meu = y === b, c = categoria(y.dataset.k);
-      y.classList.toggle('on', meu); y.style.background = meu && c ? c.cor : ''; });
-    $('chipsCat').classList.remove('falta'); aoMudar('categoriaId', b.dataset.k);
+  const ligar = (onde, campo, achar, chave) => document.querySelectorAll(`#${onde} .chip`).forEach(b=> b.onclick = ()=>{
+    document.querySelectorAll(`#${onde} .chip`).forEach(y=>{ const meu = y === b, c = achar(y.dataset[campo]);
+      y.classList.toggle('on', meu); y.style.cssText = meu && c ? pinta(c.cor) : ''; });
+    $(onde).classList.remove('falta'); aoMudar(chave, b.dataset[campo]);
   });
-  document.querySelectorAll('#chipsCon .chip').forEach(b=> b.onclick = ()=>{
-    document.querySelectorAll('#chipsCon .chip').forEach(y=> y.classList.toggle('on', y === b));
-    aoMudar('contaId', b.dataset.c);
-  });
+  ligar('chipsCat', 'k', categoria, 'categoriaId'); ligar('chipsCon', 'c', conta, 'contaId');
 }
 function ultimaConta(){
   const g = estado.gastos.filter(x=>(x.t||0) > 1).sort((a,b)=>b.t-a.t)[0] || estado.gastos.filter(x=>!x.fixo).slice(-1)[0];
@@ -2374,7 +2461,7 @@ function planoResumo(ano,mes){
     if(!x.g.fixo) return;
     porFixo[k] = (porFixo[k]||0) + x.valor;
     if(typeof lim[k] === 'number'){ gastoFixo += x.valor; if(aindaVem(x)) reservado += x.valor; } });
-  const linhas = estado.categorias.map(c=>{
+  const linhas = categoriasEmOrdem().map(c=>{
     const limite = typeof lim[c.id] === 'number' ? lim[c.id] : null;
     const gasto = porCat[c.id] || 0;
     return { c, limite, gasto, soFixo: gasto > 0 && gasto === porFixo[c.id],
@@ -2436,10 +2523,10 @@ function desenharPlano(){
   }
   desenharRenda(r);
 
-  /* categorias: com limite primeiro, as mais apertadas no topo */
+  /* com limite primeiro, as mais apertadas no topo; as sem limite, em ordem alfabética */
   const ordenadas = [
     ...r.comLimite.sort((a,b)=> (b.pct||0) - (a.pct||0)),
-    ...r.linhas.filter(l=>l.limite === null).sort((a,b)=> b.gasto - a.gasto)
+    ...r.linhas.filter(l=>l.limite === null)
   ];
   $('subPlano').textContent = r.temPlano
     ? `${r.comLimite.length} de ${estado.categorias.length} categorias com limite`
@@ -2448,7 +2535,7 @@ function desenharPlano(){
     const sit = situacao(l);
     const pct = l.pct === null ? 0 : Math.min(100, l.pct);
     return `<button class="plano-linha" data-k="${l.c.id}">
-      <span class="pt" style="background:${l.c.cor}">${inicial(l.c.nome)}</span>
+      <span class="pt" style="${pinta(l.c.cor)}">${inicial(l.c.nome)}</span>
       <span class="corpo">
         <span class="l1"><b>${esc(l.c.nome)}</b>
           <em class="${sit}">${l.limite === null ? 'sem limite' : (l.resta < 0 ? '−'+fmt(Math.abs(l.resta)) : fmt(l.resta))}</em></span>
@@ -2469,7 +2556,7 @@ function desenharPlano(){
       <p class="sub">Categorias sem limite</p></div>
       <div class="num rosa" style="font-size:17px">${fmt(r.gastoFora)}</div></div>
       ${r.fora.map(l=>`<button class="linha-item" data-k="${l.c.id}">
-        <span class="av" style="background:${l.c.cor}">${inicial(l.c.nome)}</span>
+        <span class="av" style="${pinta(l.c.cor)}">${inicial(l.c.nome)}</span>
         <span class="info"><span class="t1">${esc(l.c.nome)}</span><span class="t2">toque para dar um limite</span></span>
         <span class="vl">${fmt(l.gasto)}</span></button>`).join('')}`;
     fp.querySelectorAll('[data-k]').forEach(b=> b.onclick = ()=> folhaLimite(b.dataset.k));
@@ -2543,7 +2630,7 @@ function desenharFixos(){
       ? `${fmt(l.reduce((a,f)=>a+f.valor,0))} por mês, lançados sozinhos` : 'Aluguel, assinaturas: o app lança todo mês'}</p></div>
     <button class="btn claro mini" id="btnNovoFixo">Novo</button></div>` +
     l.map(f=>{ const k = categoria(f.categoriaId), c = conta(f.contaId);
-      return `<button class="linha-item" data-fx="${f.id}"><span class="av" style="background:${k?k.cor:'#8E867F'}">${inicial(f.nome)}</span>
+      return `<button class="linha-item" data-fx="${f.id}"><span class="av" style="${pinta(k&&k.cor)}">${inicial(f.nome)}</span>
         <span class="info"><span class="t1">${esc(f.nome)}</span><span class="t2">todo dia ${f.dia} · ${c?esc(c.nome):'—'}</span></span>
         <span class="vl">${fmt(f.valor)}</span></button>`; }).join('');
   $('btnNovoFixo').onclick = ()=> folhaFixo(null);
@@ -2912,22 +2999,21 @@ function desenharAno(){
    TELA: MAIS — cadastros
    ========================================================== */
 const TIPOS = {cartao:'Cartão de crédito', conta:'Conta corrente', investimento:'Poupança / investimento', dinheiro:'Dinheiro / Pix'};
-const CORES = ['#2B2724','#4F8A6B','#B35A52','#5B7D94','#C9973F','#4E8E92','#B0708F','#7A736E','#C9707C','#6E9173','#8E867F','#55504B'];
 
 function desenharCadastros(){
-  $('listaContas').innerHTML = estado.contas.length ? estado.contas.map(c=>{
+  $('listaContas').innerHTML = estado.contas.length ? contasEmOrdem().map(c=>{
     const s = PATRIMONIO.includes(c.tipo) ? saldoHoje(c.id) : null;
     return `<button class="linha-item" data-c="${c.id}">
-      <span class="av" style="background:${c.tipo==='cartao'?'#7A736E':c.tipo==='investimento'?'#4F8A6B':c.tipo==='conta'?'#5B7D94':'#C9973F'}">${inicial(c.nome)}</span>
+      <span class="av" style="${pinta(c.cor)}">${inicial(c.nome)}</span>
       <span class="info"><span class="t1">${esc(c.nome)}</span><span class="t2">${TIPOS[c.tipo]||c.tipo}${
         c.tipo !== 'cartao' ? '' : temDias(c) ? ` · fecha dia ${c.fecha}, vence dia ${c.vence}` : ' · <span class="pede">informar fechamento</span>'}</span></span>
       <span class="vl" style="font-size:13px;color:var(--tinta3)">${s?fmt(s.valor):''}</span></button>`;
   }).join('') : vazio(['Nenhum cartão ou conta','Toque em Novo para cadastrar.'], '💳');
   $('listaContas').querySelectorAll('[data-c]').forEach(b=> b.onclick = ()=> folhaConta(b.dataset.c));
 
-  $('listaCategorias').innerHTML = estado.categorias.length ? estado.categorias.map(c=>`
+  $('listaCategorias').innerHTML = estado.categorias.length ? categoriasEmOrdem().map(c=>`
     <button class="linha-item" data-k="${c.id}">
-      <span class="av" style="background:${c.cor}">${inicial(c.nome)}</span>
+      <span class="av" style="${pinta(c.cor)}">${inicial(c.nome)}</span>
       <span class="info"><span class="t1">${esc(c.nome)}</span>
         <span class="t2">${estado.gastos.filter(g=>g.categoriaId===c.id).length} lançamentos</span></span>
     </button>`).join('') : vazio(['Nenhuma categoria','Toque em Nova para cadastrar.'], '🏷️');
@@ -2952,6 +3038,7 @@ function folhaConta(cid){
       <div class="chips quebra" id="chipsTipo">
         ${Object.entries(TIPOS).map(([k,v])=>`<button type="button" class="chip ${(c?c.tipo:'cartao')===k?'on':''}" data-t="${k}">${v}</button>`).join('')}
       </div>
+      ${seletorCor()}
       <div id="cxDias" style="margin-top:14px">
         <div class="campos c2">
           <label><span class="txt">Dia do fechamento</span><input type="number" id="cFecha" min="1" max="31" inputmode="numeric" placeholder="1 a 31" value="${c&&c.fecha?c.fecha:''}"></label>
@@ -2963,6 +3050,7 @@ function folhaConta(cid){
       ${c?`<div class="acoes"><button type="button" class="btn perigo" id="btnApagarC">Apagar</button></div>`:''}
       ${usos?`<p class="dica" style="margin-top:12px">Usado em ${usos} ${usos>1?'lançamentos':'lançamento'} — troque antes de apagar.</p>`:''}
     </form>`);
+  const escolha = ligarCor(c && c.cor, cid);
   let tipo = c ? c.tipo : 'cartao';
   document.querySelectorAll('#chipsTipo .chip').forEach(b=> b.onclick = ()=>{
     tipo = b.dataset.t; verDias();
@@ -2974,7 +3062,8 @@ function folhaConta(cid){
   $('formConta').onsubmit = e=>{
     e.preventDefault();
     const nome = $('cNome').value.trim(); if(!nome) return recado('Dê um nome.');
-    const d = {nome, tipo, fecha:null, vence:null};
+    if(escolha.repetida()) return recado(`Essa já é a cor de ${escolha.repetida().nome}`);
+    const d = {nome, tipo, cor:escolha.cor(), fecha:null, vence:null};
     if(tipo === 'cartao' && ($('cFecha').value || $('cVence').value)){
       const a = parseInt($('cFecha').value,10), b = parseInt($('cVence').value,10), ok = x => x >= 1 && x <= 31;
       if(!ok(a) || !ok(b)) return recado('Informe os dois dias, de 1 a 31.');
@@ -3003,26 +3092,21 @@ function folhaCategoria(kid){
   abrirFolha(`
     <h2>${k ? 'Editar categoria' : 'Nova categoria'}</h2>
     <p class="sub">A cor aparece nos gráficos e nas listas.</p>
-    <form id="formCat">
+    <form id="formCat" novalidate>
       <label><span class="txt">Nome</span>
         <input type="text" id="kNome" maxlength="40" required placeholder="Ex.: Mercado" value="${k?esc(k.nome):''}"></label>
-      <span class="txt" style="margin-top:14px;display:block">Cor</span>
-      <div style="display:flex;flex-wrap:wrap;gap:9px" id="cores">
-        ${CORES.map(cor=>`<button type="button" data-cor="${cor}" style="width:34px;height:34px;border-radius:11px;border:3px solid transparent;background:${cor}"></button>`).join('')}
-      </div>
+      ${seletorCor()}
       <div class="acoes"><button type="submit" class="btn">${k?'Salvar':'Adicionar'}</button></div>
       ${k?`<div class="acoes"><button type="button" class="btn perigo" id="btnApagarK">Apagar</button></div>`:''}
       ${usos?`<p class="dica" style="margin-top:12px">Usada em ${usos} ${usos>1?'lançamentos':'lançamento'} — troque antes de apagar.</p>`:''}
     </form>`);
-  let cor = k ? k.cor : CORES[0];
-  const pintar = ()=> document.querySelectorAll('#cores button').forEach(b=>
-    b.style.borderColor = b.dataset.cor === cor ? 'var(--tinta)' : 'transparent');
-  document.querySelectorAll('#cores button').forEach(b=> b.onclick = ()=>{ cor = b.dataset.cor; pintar(); });
-  pintar();
+  const escolha = ligarCor(k && k.cor, kid);
   if(!k) setTimeout(()=> $('kNome').focus(), 350);
   $('formCat').onsubmit = e=>{
     e.preventDefault();
-    const nome = $('kNome').value.trim(); if(!nome) return;
+    const nome = $('kNome').value.trim(); if(!nome) return recado('Dê um nome.');
+    if(escolha.repetida()) return recado(`Essa já é a cor de ${escolha.repetida().nome}`);
+    const cor = escolha.cor();
     const atual = kid && categoria(kid);
     if(atual) marca(Object.assign(atual, {nome, cor}));
     else estado.categorias.push(marca({id:id(), nome, cor}));
@@ -3069,7 +3153,7 @@ $('arqRestaurar').onchange = e=>{
     const d = JSON.parse(r.result);
     if(!Array.isArray(d.gastos) || !Array.isArray(d.contas)) throw 0;
     if(!confirm('Restaurar substitui tudo que está no site agora. Continuar?')) return;
-    estado = normalizar(d); limparRascunho(); gerarFixos(); agendarSalvar(); montarAnos(); desenharTudo(); recado('Cópia restaurada ✓');
+    estado = normalizar(d); limparRascunho(); gerarFixos(); arrumarCores(); agendarSalvar(); montarAnos(); desenharTudo(); recado('Cópia restaurada ✓');
   }catch(err){ alert('Este arquivo não parece uma cópia do app.'); } };
   r.readAsText(a); e.target.value = '';
 };
@@ -3117,7 +3201,7 @@ async function folhaCopias(){
     b.disabled = true;
     const x = await chamar('copia', {nome:c.nome}).catch(()=>({}));
     if(!x.ok){ b.disabled = false; return recado('Não consegui abrir esta cópia.'); }
-    estado = normalizar(x.dados); limparRascunho(); fecharFolha(); montarAnos(); gerarFixos(); agendarSalvar(); desenharTudo(); recado('Cópia restaurada ✓');
+    estado = normalizar(x.dados); limparRascunho(); fecharFolha(); montarAnos(); gerarFixos(); arrumarCores(); agendarSalvar(); desenharTudo(); recado('Cópia restaurada ✓');
   });
 }
 $('btnCopias').onclick = folhaCopias;
