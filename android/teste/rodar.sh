@@ -3,6 +3,8 @@
 mkdir -p saida; find . -name teste.apk -not -path './saida/*' -exec cp {} saida/ \;; find . -name '*.pem' -not -path './android/*' -exec cp {} android/teste/ \;
 node android/teste/servidor.mjs > saida/servidor.txt 2>&1 &
 sleep 2
+# recém-ligado, o emulador fica sobrecarregado e tudo para de responder: espera ele se acalmar
+for i in $(seq 1 40); do C=$(adb shell cat /proc/loadavg | cut -d. -f1); echo "carga do emulador: $C"; [ "$i" -gt 8 ] && [ "${C:-9}" -lt 3 ] && break; sleep 5; done
 adb logcat -b all -G 16M; adb logcat -b all -v time > /tmp/tudo.txt 2>/dev/null &
 node android/teste/teste.mjs 2>&1 | tee saida/teste.txt
 R="${PIPESTATUS[0]}"
