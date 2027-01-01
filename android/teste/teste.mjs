@@ -34,7 +34,7 @@ try {
   await abrir(); await dorme(2); foto('conectar'); ok('abre na tela de conexão', /Onde fica o seu site/.test(tela()), tela().slice(0, 300));
   tocar('seu-site.vercel.app') || tocar(''); sh('input text nao-existe.exemplo-kkengee.app'); sh('input keyevent 66'); await dorme(6); ok('endereço errado avisa', /Não (achei|consegui)/.test(tela())); foto('endereco-errado');
   sh('input keyevent 123'); for (let i = 0; i < 45; i++) sh('input keyevent 67'); sh('input text https://10.0.2.2:8443/qualquer'); sh('input keyevent 66'); await dorme(6);
-  if (api >= 33) { let p = false; for (let i = 0; i < 8 && !p; i++) { p = /notifica/i.test(tela()); if (!p) await dorme(2); } ok('pede permissão de notificação', p); foto('permissao'); tocar('Permitir|Allow'); await dorme(1); }
+  if (api >= 33) { let p = false; for (let i = 0; i < 8 && !p; i++) { p = /notifica/i.test(tela()); if (!p) await dorme(2); } ok('pede permissão de notificação', p); foto('permissao'); for (let i = 0; i < 5; i++) { await dorme(1); tocar('Permitir|Allow'); await dorme(1.5); if (/granted=true/.test(sh(`dumpsys package ${P} | grep POST_NOTIFICATIONS`))) break; } ok('permissão concedida', /granted=true/.test(sh(`dumpsys package ${P} | grep POST_NOTIFICATIONS`))); }
   ok('página abriu', await ligar()); ok('ponte com o celular', await js('!!window.AppAndroid && AppAndroid.site()') === '10.0.2.2:8443'); foto('criar-pin');
   ok('pede para criar o PIN', await ate("document.querySelector('#veu').classList.contains('ver')"));
   await js("document.querySelector('#cofrePin').value='123456';document.querySelector('#cofrePin2').value='123456';document.querySelector('#cofreOk').click()");
@@ -55,7 +55,7 @@ try {
   await js("estado.gastos.push(marca({id:'g2',data:hoje(),valor:5,contaId:estado.contas[1].id,categoriaId:estado.categorias[1].id,parcelas:1,descricao:'cafe'}));agendarSalvar();1"); sh('input keyevent 3'); await dorme(4); ok('sair logo depois não perde o gasto', (await ve()).cofre.dados.gastos.some(g => g.id === 'g2')); await abrir();
   /* confirmação, salvar e escolher arquivo */
   js("setTimeout(()=>{window.__r=confirm('Apagar o gasto?')},50)"); await dorme(2.5); foto('confirmar'); ok('pergunta sem endereço de site', /Apagar o gasto/.test(tela()) && !/10\.0\.2\.2/.test(tela())); tocar('Sim'); await dorme(1); ok('resposta Sim', await js('window.__r') === true);
-  await js("irTela('mais');$('btnBaixarJson').click()"); await dorme(4); foto('salvar'); ok('abre a tela de salvar', /documentsui/.test(frente()), frente()); tocar('Salvar|Save'); await dorme(4); ok('arquivo salvo', /kkengees-savings-.*json/.test(sh('find /sdcard -name "kkengees-savings*"')), frente()); if (/documentsui/.test(frente())) { sh('input keyevent 4'); await dorme(1); }
+  await js("irTela('mais');$('btnBaixarJson').click()"); await dorme(4); foto('salvar'); ok('abre a tela de salvar', /documentsui/.test(frente()), frente()); tocar('Salvar|Save'); await dorme(4); ok('arquivo salvo', /kkengees-savings-.*json/.test(sh('find /sdcard/ -name "kkengees-savings*"')), frente()); if (/documentsui/.test(frente())) { sh('input keyevent 4'); await dorme(1); }
   await abrir(); await js("$('arqRestaurar').click()"); await dorme(4); ok('abre a escolha de arquivo', /documentsui/.test(frente()), frente()); foto('escolher'); sh('input keyevent 4'); await dorme(1); if (/documentsui/.test(frente())) { sh('input keyevent 4'); await dorme(1); } await abrir();
   await js("document.querySelector('#acoesApp').scrollIntoView({block:'center'})"); await dorme(1); foto('mais');
   /* notificações */
@@ -73,7 +73,7 @@ try {
   /* página nova publicada no site */
   ok('versão da página', await js("document.querySelector('meta[name=app-versao]').content") !== '2099010101'); await pede('/_nova'); sh(`am force-stop ${P}`); await abrir(); await dorme(5); sh(`am force-stop ${P}`); await abrir(); await ligar(); ok('usa a página nova do site', await js("document.querySelector('meta[name=app-versao]').content") === '2099010101'); ok('sem pedir PIN de novo', await ate("$('txtSinc').textContent==='tudo salvo'")); foto('pagina-nova');
   const log = adb('logcat', '-d'); fs.writeFileSync(`${S}/registro.txt`, log.split('\n').filter(l => /kkengee|AndroidRuntime|chromium/i.test(l)).slice(-400).join('\n'));
-  ok('nenhuma queda', !/FATAL EXCEPTION[\s\S]{0,300}kkengee/.test(log)); ok('nenhum erro na página', !/Uncaught (?!remote)/.test(log), (log.match(/.*Uncaught (?!remote).*/) || [''])[0]);
+  ok('nenhuma queda', !/FATAL EXCEPTION[\s\S]{0,300}kkengee/.test(log)); ok('nenhum erro na página', !/chromium.*Uncaught/.test(log), (log.match(/.*chromium.*Uncaught.*/) || [''])[0]);
   ok('só /api/dados foi pedido ao site', (await ve()).pedidos.every(p => /^(POST \/api\/dados|GET \/( |$)|GET \/_)/.test(p)), JSON.stringify((await ve()).pedidos.slice(0, 20)));
 } catch (e) { console.log('PAROU', e); foto('parou'); R.push(false); }
 clearTimeout(fim); console.log(`${R.filter(Boolean).length} de ${R.length} ok`); process.exit(R.every(Boolean) ? 0 : 1);
