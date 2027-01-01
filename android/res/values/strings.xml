@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kkengee\'s Savings</string>
+    <string name="canal_nome">Lembretes</string>
+    <string name="canal_texto">Faturas, gastos fixos e fechamento do mês</string>
+</resources>

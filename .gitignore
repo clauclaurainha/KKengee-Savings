@@ -1,0 +1,5 @@
+saida/
+assinado/
+*.jks
+*.p12
+android/teste/*.pem

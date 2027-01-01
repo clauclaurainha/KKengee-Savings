@@ -1,0 +1,65 @@
+name: APK
+on:
+  push:
+    branches: [aplicativo-android]
+permissions:
+  contents: write
+concurrency: { group: apk, cancel-in-progress: true }
+jobs:
+  montar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar
+        run: mkdir -p saida && bash android/montar.sh 2>&1 | tee saida/montagem.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: montado, path: "saida\nandroid/teste/*.pem" }
+  testar:
+    needs: montar
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix: { api: [29, 34, 36] }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: montado }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Acelerar o emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Usar o aplicativo no Android ${{ matrix.api }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone America/Sao_Paulo
+          disable-animations: true
+          script: bash android/teste/rodar.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "teste-${{ matrix.api }}", path: saida }
+  devolver:
+    needs: [montar, testar]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: tudo }
+      - name: Gravar o resultado na área aplicativo-saida
+        run: |
+          cd tudo && rm -f montado/android/teste/*.pem && find . -name teste.apk -delete
+          git init -q -b aplicativo-saida && git config user.name "github-actions" && git config user.email "actions@github.com"
+          echo "${{ needs.montar.result }} ${{ needs.testar.result }} ${{ github.sha }}" > resultado.txt
+          git add -A && git commit -qm "Resultado de ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" aplicativo-saida
