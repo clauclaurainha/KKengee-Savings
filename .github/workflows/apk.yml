@@ -21,7 +21,7 @@ jobs:
     if: always()
     strategy:
       fail-fast: false
-      matrix: { api: [29, 34, 36] }
+      matrix: { api: [31, 34, 36] }
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

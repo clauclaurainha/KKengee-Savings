@@ -6,10 +6,12 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -172,8 +174,21 @@ public class MainActivity extends Activity {
             }
         });
         raiz.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        conferirNavegador();
         web.loadUrl("https://" + site + "/");
         new Thread(() -> buscarPaginaNova(site)).start();
+    }
+
+    /** A página é mostrada pelo "Android System WebView", que se atualiza pela Play Store. Muito antigo, não serve. */
+    private void conferirNavegador() {
+        try {
+            PackageInfo p = WebView.getCurrentWebViewPackage();
+            if (p == null || Integer.parseInt(p.versionName.split("\\.")[0]) >= 85) return;
+            new AlertDialog.Builder(this).setMessage("O navegador interno do celular está muito antigo e o app pode não abrir direito. Atualize o \"Android System WebView\" na Play Store.")
+                    .setPositiveButton("Atualizar", (x, y) -> {
+                        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + p.packageName))); } catch (Exception e) { /* sem Play Store */ }
+                    }).setNegativeButton("Agora não", null).show();
+        } catch (Exception e) { /* versão em outro formato: segue */ }
     }
 
     private boolean perguntar(String texto, final JsResult r, boolean duvida) {
@@ -182,7 +197,10 @@ public class MainActivity extends Activity {
                 .setPositiveButton(duvida ? "Sim" : "Ok", (x, y) -> r.confirm())
                 .setOnCancelListener(x -> r.cancel());
         if (duvida) d.setNegativeButton("Não", (x, y) -> r.cancel());
-        d.show();
+        AlertDialog j = d.show();
+        if (j.getWindow() != null) j.getWindow().setBackgroundDrawable(new InsetDrawable(fundo(Color.WHITE, 22), dp(20)));
+        for (int b : new int[]{AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE})
+            if (j.getButton(b) != null) { j.getButton(b).setAllCaps(false); j.getButton(b).setTextSize(16); j.getButton(b).setTypeface(Typeface.DEFAULT_BOLD); }
         return true;
     }
 

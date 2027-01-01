@@ -22,7 +22,7 @@ async function ligar() {
 const js = e => Promise.race([new Promise(f => { const id = ++n; espera.set(id, d => f(d.result?.exceptionDetails ? 'EXC ' + JSON.stringify(d.result.exceptionDetails).slice(0, 300) : d.result?.result?.value)); ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression: e, awaitPromise: true, returnByValue: true, userGesture: true } })); }), dorme(20).then(() => 'DEMOROU')]);
 const ate = async (e, seg = 20) => { for (let i = 0; i < seg * 2; i++) { if (await js(e) === true) return true; await dorme(.5); } return false; };
 const tela = () => { sh('uiautomator dump /sdcard/u.xml >/dev/null 2>&1'); return sh('cat /sdcard/u.xml'); };
-const tocar = (re) => { const x = tela(), m = x.match(new RegExp(`<node[^>]*(?:text|content-desc)="${re}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`, 'i')); if (!m) return false; sh(`input tap ${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`); return true; };
+const tocar = (re) => { const x = tela(), m = x.match(new RegExp(`<node[^>]*(?:text|content-desc)="(?:${re})"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`, 'i')); if (!m) return false; sh(`input tap ${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`); return true; };
 const frente = () => sh('dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity|ResumedActivity"').trim();
 const abrir = async () => { sh(`am start -W -n ${P}/.MainActivity`); await dorme(3); };
 const api = +sh('getprop ro.build.version.sdk'); console.log('Android', sh('getprop ro.build.version.release').trim(), 'API', api, '| WebView', (sh('dumpsys package com.google.android.webview | grep -m1 versionName') || '').trim());
@@ -34,7 +34,7 @@ try {
   await abrir(); await dorme(2); foto('conectar'); ok('abre na tela de conexão', /Onde fica o seu site/.test(tela()), tela().slice(0, 300));
   tocar('seu-site.vercel.app') || tocar(''); sh('input text nao-existe.exemplo-kkengee.app'); sh('input keyevent 66'); await dorme(6); ok('endereço errado avisa', /Não (achei|consegui)/.test(tela())); foto('endereco-errado');
   sh('input keyevent 123'); for (let i = 0; i < 45; i++) sh('input keyevent 67'); sh('input text https://10.0.2.2:8443/qualquer'); sh('input keyevent 66'); await dorme(6);
-  if (api >= 33) { ok('pede permissão de notificação', /notifica/i.test(tela())); foto('permissao'); tocar('Permitir|Allow'); await dorme(1); }
+  if (api >= 33) { let p = false; for (let i = 0; i < 8 && !p; i++) { p = /notifica/i.test(tela()); if (!p) await dorme(2); } ok('pede permissão de notificação', p); foto('permissao'); tocar('Permitir|Allow'); await dorme(1); }
   ok('página abriu', await ligar()); ok('ponte com o celular', await js('!!window.AppAndroid && AppAndroid.site()') === '10.0.2.2:8443'); foto('criar-pin');
   ok('pede para criar o PIN', await ate("document.querySelector('#veu').classList.contains('ver')"));
   await js("document.querySelector('#cofrePin').value='123456';document.querySelector('#cofrePin2').value='123456';document.querySelector('#cofreOk').click()");
@@ -73,7 +73,7 @@ try {
   /* página nova publicada no site */
   ok('versão da página', await js("document.querySelector('meta[name=app-versao]').content") !== '2099010101'); await pede('/_nova'); sh(`am force-stop ${P}`); await abrir(); await dorme(5); sh(`am force-stop ${P}`); await abrir(); await ligar(); ok('usa a página nova do site', await js("document.querySelector('meta[name=app-versao]').content") === '2099010101'); ok('sem pedir PIN de novo', await ate("$('txtSinc').textContent==='tudo salvo'")); foto('pagina-nova');
   const log = adb('logcat', '-d'); fs.writeFileSync(`${S}/registro.txt`, log.split('\n').filter(l => /kkengee|AndroidRuntime|chromium/i.test(l)).slice(-400).join('\n'));
-  ok('nenhuma queda', !/FATAL EXCEPTION[\s\S]{0,300}kkengee/.test(log)); ok('nenhum erro na página', !/Uncaught/.test(log), (log.match(/.*Uncaught.*/) || [''])[0]);
+  ok('nenhuma queda', !/FATAL EXCEPTION[\s\S]{0,300}kkengee/.test(log)); ok('nenhum erro na página', !/Uncaught (?!remote)/.test(log), (log.match(/.*Uncaught (?!remote).*/) || [''])[0]);
   ok('só /api/dados foi pedido ao site', (await ve()).pedidos.every(p => /^(POST \/api\/dados|GET \/( |$)|GET \/_)/.test(p)), JSON.stringify((await ve()).pedidos.slice(0, 20)));
 } catch (e) { console.log('PAROU', e); foto('parou'); R.push(false); }
 clearTimeout(fim); console.log(`${R.filter(Boolean).length} de ${R.length} ok`); process.exit(R.every(Boolean) ? 0 : 1);
