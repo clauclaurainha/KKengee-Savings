@@ -8,7 +8,7 @@ SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 BT=$(ls -d "$SDK"/build-tools/* | grep -vi rc | sort -V | tail -1)
 for v in 36 35 34; do [ -f "$SDK/platforms/android-$v/android.jar" ] && JAR="$SDK/platforms/android-$v/android.jar" && break; done
 echo "ferramentas: $BT | plataforma: $JAR"
-T=$(mktemp -d); mkdir -p ../saida "$T/gen" "$T/cls" "$T/clsj"
+T=$(mktemp -d); mkdir -p res-teste/raw ../saida "$T/gen" "$T/cls" "$T/clsj"
 
 "$BT/aapt2" compile --dir res -o "$T/res.zip"
 ligar() { # saída manifesto [extras...]
